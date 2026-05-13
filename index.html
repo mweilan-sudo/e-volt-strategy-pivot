@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Volt Logistics Pivot</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to scenario content</a>
+    <div class="page-shell">
+      <header class="hero" aria-labelledby="page-title">
+        <div class="hero__eyebrow">Strategy Simulation</div>
+        <h1 id="page-title">The Volt Logistics Pivot</h1>
+        <p class="hero__lede">
+          Step into the role of CEO and make a high-stakes logistics strategy
+          decision about growth, sustainability, and financial risk.
+        </p>
+        <div class="hero__meta" aria-label="Scenario facts">
+          <div class="fact-card">
+            <span class="fact-card__label">Cash on Hand</span>
+            <span class="fact-card__value">$1.2M</span>
+          </div>
+          <div class="fact-card">
+            <span class="fact-card__label">Operating Margin</span>
+            <span class="fact-card__value">12%</span>
+          </div>
+          <div class="fact-card">
+            <span class="fact-card__label">EV Conversion Cost</span>
+            <span class="fact-card__value">$2.5M</span>
+          </div>
+          <div class="fact-card">
+            <span class="fact-card__label">Synthesized Baseline Equity</span>
+            <span class="fact-card__value">$3.0M</span>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" tabindex="-1">
+        <div class="status-bar" aria-label="Scenario progress">
+          <p class="status-bar__step" id="step-indicator">Step 1 of 4</p>
+          <div class="status-bar__track" aria-hidden="true">
+            <div class="status-bar__fill" id="progress-fill"></div>
+          </div>
+          <p class="status-bar__message" id="status-message" aria-live="polite">
+            Scenario ready.
+          </p>
+        </div>
+
+        <section
+          class="panel panel--active"
+          id="screen-intro"
+          aria-labelledby="intro-title"
+        >
+          <div class="panel__header">
+            <h2 id="intro-title">Your Challenge</h2>
+            <p>
+              Eco-Global has offered Volt Logistics a major contract, but only if
+              50% of your fleet is electric within six months. Your decision will
+              shape profitability, resilience, and long-term competitiveness.
+            </p>
+          </div>
+
+          <div class="grid-two">
+            <article class="content-card">
+              <h3>What You Must Balance</h3>
+              <ul>
+                <li>Financial leverage and debt capacity</li>
+                <li>Operational execution under a short deadline</li>
+                <li>Regulatory and ESG market pressure</li>
+                <li>Client negotiation power and competitive positioning</li>
+              </ul>
+            </article>
+
+            <article class="content-card">
+              <h3>How Completion Works</h3>
+              <ul>
+                <li>Work through seven executive decision rounds.</li>
+                <li>Monitor the live strategy dashboard after each move.</li>
+                <li>Respond to a dynamic external shock shaped by your path.</li>
+                <li>Review the final outcome dashboard.</li>
+                <li>Answer the debrief questions to record completion.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="callout" role="note">
+            All financial figures beyond the opening scenario are synthesized for
+            instructional use and designed to support strategy analysis.
+          </div>
+
+          <div class="action-row">
+            <button class="button button--primary" id="start-button" type="button">
+              Start Scenario
+            </button>
+          </div>
+        </section>
+
+        <section class="panel" id="screen-decision" aria-labelledby="decision-title">
+          <div class="panel__header">
+            <p class="panel__eyebrow" id="decision-step-label">Decision Round 1 of 7</p>
+            <h2 id="decision-title">Decision Point</h2>
+            <p id="decision-context"></p>
+          </div>
+
+          <div class="grid-two grid-two--decision">
+            <article class="content-card">
+              <h3>Live Strategy Dashboard</h3>
+              <dl class="metric-list metric-list--dashboard" id="decision-metrics"></dl>
+            </article>
+
+            <article class="content-card">
+              <h3>Decision Log</h3>
+              <ul class="decision-log" id="decision-log"></ul>
+            </article>
+          </div>
+
+          <div class="callout" id="decision-support-note" role="note"></div>
+
+          <div class="choice-grid" id="choice-grid-decision" role="list"></div>
+        </section>
+
+        <section class="panel" id="screen-outcome" aria-labelledby="outcome-title">
+          <div class="panel__header">
+            <h2 id="outcome-title">Outcome</h2>
+            <p id="outcome-summary"></p>
+          </div>
+
+          <div class="grid-two">
+            <article class="content-card">
+              <h3>Result Snapshot</h3>
+              <dl class="metric-list" id="outcome-metrics"></dl>
+            </article>
+
+            <article class="content-card">
+              <h3>Business Lesson</h3>
+              <p id="outcome-lesson"></p>
+              <h3 class="content-card__subheading">Instructor Note</h3>
+              <p id="outcome-analysis"></p>
+            </article>
+          </div>
+
+          <div class="callout" id="outcome-flag" role="status" aria-live="polite"></div>
+
+          <div class="action-row">
+            <button class="button button--primary" id="to-debrief-button" type="button">
+              Continue to Debrief
+            </button>
+          </div>
+        </section>
+
+        <section class="panel" id="screen-debrief" aria-labelledby="debrief-title">
+          <div class="panel__header">
+            <h2 id="debrief-title">Debrief</h2>
+            <p>
+              Complete the debrief questions to close the simulation. There is no
+              reflection text box in this version; responses are selected only.
+            </p>
+          </div>
+
+          <form id="debrief-form" novalidate>
+            <fieldset class="question-card">
+              <legend>Financial Analysis</legend>
+              <p id="financial-question"></p>
+              <div class="question-options" id="financial-options"></div>
+              <p class="feedback" id="financial-feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="question-card">
+              <legend>Risk Management</legend>
+              <p id="risk-question"></p>
+              <div class="question-options" id="risk-options"></div>
+              <p class="feedback" id="risk-feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="question-card">
+              <legend>Ethical Consideration</legend>
+              <p>
+                If the company cannot maximize profitability and sustainability at
+                the same time, which principle should guide leadership?
+              </p>
+              <div class="question-options" id="ethics-options"></div>
+              <p class="feedback" id="ethics-feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="question-card">
+              <legend>Strategic Priority</legend>
+              <p id="priority-question"></p>
+              <div class="question-options" id="priority-options"></div>
+              <p class="feedback" id="priority-feedback" aria-live="polite"></p>
+            </fieldset>
+
+            <p class="error-message" id="form-error" aria-live="assertive"></p>
+
+            <div class="action-row">
+              <button class="button button--primary" type="submit">
+                Submit Debrief
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" id="screen-complete" aria-labelledby="complete-title">
+          <div class="panel__header">
+            <h2 id="complete-title">Scenario Complete</h2>
+            <p>
+              Your path and debrief responses have been recorded for completion
+              tracking. You can review the strategic takeaway below before exiting.
+            </p>
+          </div>
+
+          <article class="content-card content-card--wide">
+            <h3 id="completion-outcome-name"></h3>
+            <p id="completion-summary"></p>
+            <p id="completion-score"></p>
+          </article>
+
+          <div class="action-row">
+            <button class="button button--primary" id="restart-button" type="button">
+              Restart Scenario
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="scorm.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
